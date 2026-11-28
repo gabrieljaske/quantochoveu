@@ -1,0 +1,16 @@
+{
+  "name": "Quanto Choveu",
+  "short_name": "Quanto Choveu",
+  "description": "Quanto choveu e a previsão de chuva em todas as cidades do Espírito Santo.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A4A99",
+  "theme_color": "#0A4A99",
+  "icons": [
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
