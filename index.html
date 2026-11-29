@@ -835,15 +835,24 @@ async function cidadeDe(la, lo) {
 // e se a pessoa não escolheu a cidade à mão.
 async function locateAuto() {
   let src = null; try { src = localStorage.getItem('chuvaes-mycity-src'); } catch (e) {}
-  if (src === 'manual' || !navigator.geolocation || !navigator.permissions) return;
-  try { const p = await navigator.permissions.query({name: 'geolocation'}); if (p.state !== 'granted') return; } catch (e) { return; }
+  if (src === 'manual' || !navigator.geolocation) return;
+  // No app da tela inicial do iPhone a permissão não fica marcada como "concedida": se a pessoa já usou a localização
+  // (src = 'gps'), pede de novo mesmo assim. Se ela negar, o site espera um dia antes de tentar outra vez.
+  let st = 'prompt';
+  try { if (navigator.permissions) st = (await navigator.permissions.query({name: 'geolocation'})).state; } catch (e) {}
+  if (st === 'denied') return;
+  if (st !== 'granted') {
+    let neg = 0; try { neg = +localStorage.getItem('chuvaes-geo-negado') || 0; } catch (e) {}
+    if (src !== 'gps' || Date.now() - neg < 864e5) return;
+  }
   navigator.geolocation.getCurrentPosition(async pos => {
     const [best, bd] = await cidadeDe(pos.coords.latitude, pos.coords.longitude);
     if (!best || bd > 60 || best[0] === myCity) return;
     geoState = 'ok'; geoNear = best[0]; myCity = best[0];
     try { localStorage.setItem('chuvaes-mycity', myCity); localStorage.setItem('chuvaes-mycity-src', 'gps'); } catch (e) {}
     try { renderMine(); drawSugg(); } catch (e) {}
-  }, () => {}, {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
+  }, err => { if (err.code === 1) try { localStorage.setItem('chuvaes-geo-negado', Date.now()); } catch (e) {} },
+  {enableHighAccuracy: false, timeout: 12000, maximumAge: 300000});
 }
 function locate() {
   if (!navigator.geolocation) { geoState = 'error'; geoMsg = 'Seu navegador não informa a localização. Digite o nome da cidade.'; drawSugg(); renderMineCard(); return; }
