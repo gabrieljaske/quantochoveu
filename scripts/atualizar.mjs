@@ -242,6 +242,17 @@ function historico(om, ens, cm) {
   return H;
 }
 
+// Chuva medida dia a dia (últimos 8 dias), para o gráfico da cidade: o pluviômetro que mais registrou em cada dia.
+function medDias(H) {
+  if (!H || !H.medido) return null;
+  const out = {};
+  for (const dia of Object.keys(H.medido).sort().slice(-8)) for (const [cid, r] of Object.entries(H.medido[dia].cidades || {})) {
+    const vs = Object.values(r.todas || {}).filter(v => v != null && v >= 0);
+    (out[cid] = out[cid] || {})[dia] = vs.length ? Math.max(...vs) : r.mm;
+  }
+  return out;
+}
+
 // Chuva medida em 7 dias: o Cemaden só informa até 120 horas (5 dias). Os 2 dias que faltam vêm do nosso
 // histórico diário (total do dia lido à meia-noite, proporcional às horas da janela); onde ainda não houver
 // histórico, entram as horas estimadas pelo modelo. m7e diz quantas das 48 horas foram estimadas.
@@ -454,5 +465,5 @@ let al = null; try { al = await alertas(); } catch (e) {
 let res = null; try { res = resumo(ens); } catch (e) { log('resumo erro', e.message); }
 let H = null; try { H = historico(om, ens, cm); } catch (e) { log('historico erro', e.message); }
 try { medido7(cm, om, H); } catch (e) { log('medido7 erro', e.message); }
-fs.writeFileSync(OUT, JSON.stringify({at: Date.now(), v: process.env.SITE_V || null, omAt, om, ens: res, ensAt: ens ? ens.at : null, cemaden: cm, alertas: al}));
+fs.writeFileSync(OUT, JSON.stringify({at: Date.now(), v: process.env.SITE_V || null, omAt, om, ens: res, ensAt: ens ? ens.at : null, cemaden: cm, alertas: al, med: medDias(H)}));
 log('gravado', OUT, fs.statSync(OUT).size, 'bytes');

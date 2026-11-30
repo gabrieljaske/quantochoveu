@@ -227,6 +227,8 @@ h3{font-size:24px;margin:30px 0 12px}
 .mapcol{display:flex;flex-direction:column;gap:12px}
 .maphead span{display:block;font-size:15px;color:var(--soft);margin-top:4px}
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#chartsvg .hit{fill:transparent;cursor:pointer}#chartsvg .hit.on{fill:var(--ink);fill-opacity:.07}
+#ctip{position:absolute;z-index:3;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px #0004;max-width:230px}#ctip b{font-size:17px}#ctip small{display:block;color:var(--soft);font-size:13px}
 #map{flex:1;min-height:520px}
 #map path[data-c]{cursor:pointer;transition:fill .3s,fill-opacity .15s}
 #map path[data-c]:focus{outline:none}
@@ -557,7 +559,7 @@ function legendHTML(k) {
   }).join('') + '<span class="u">mm</span>';
 }
 
-let hoverP = null, CEM = null, GEO = null, CAD = null, ALERTS = [];
+let hoverP = null, CEM = null, GEO = null, CAD = null, ALERTS = [], MEDDIA = {};
 const VERSAO = '__VERSAO__'; // trocado pela versão da página na publicação
 const REF = 'max'; // 'max': pluviômetro que mais registrou no município (como a Defesa Civil). 'sede': o mais perto da sede.
 const V = c => c[period];
@@ -692,7 +694,7 @@ async function load(force) {
         }
       }
       if (d.om && d.om.length === CITIES.length && Date.now() - d.at < 100 * 60e3) {
-        data = build(d.om, d.ens); CEM = d.cemaden; ALERTS = ((d.alertas && d.alertas.avisos) || []).filter(a => !a.fim || !(Date.parse(a.fim + ':00-03:00') < Date.now())); applyCemaden(d.cemaden); done(d.at); return;
+        data = build(d.om, d.ens); CEM = d.cemaden; MEDDIA = d.med || {}; ALERTS = ((d.alertas && d.alertas.avisos) || []).filter(a => !a.fim || !(Date.parse(a.fim + ':00-03:00') < Date.now())); applyCemaden(d.cemaden); done(d.at); return;
       }
     }
   } catch (e) {}
@@ -940,15 +942,18 @@ const chart = $('chartsvg');
 function drawChart() {
   if (!selected) return;
   const W = chart.clientWidth, H = chart.clientHeight, narrow = W < 520;
-  const days = selected.days, n = days.length, t = selected.today;
+  const days = selected.days, n = days.length, t = selected.today, md = MEDDIA[selected.name] || {};
+  // Dias que já passaram: a chuva medida no pluviômetro, quando o robô tem o registro do dia; senão, a estimativa do modelo.
+  const vals = days.map((d, i) => i < t && md[d.t] != null ? {mm: md[d.t], med: true} : {mm: d.mm, med: false});
   const L = narrow ? 30 : 40, R = 12, T = narrow ? 30 : 50, B = narrow ? 44 : 50;
-  const mx = Math.max(10, ...days.map(d => d.mm));
+  const mx = Math.max(10, ...vals.map(v => v.mm));
   const step = mx > 60 ? 20 : mx > 25 ? 10 : 5, top = Math.ceil(mx / step) * step;
   const bw = (W - L - R) / n, y = v => T + (H - T - B) * (1 - v / top);
   let g = '';
   for (let v = 0; v <= top; v += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="13" fill="var(--soft)">' + v + '</text>';
   const wd = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-  days.forEach((d, i) => {
+  days.forEach((dd, i) => {
+    const d = {...dd, mm: vals[i].mm};
     const x = L + i * bw, h = y(0) - y(d.mm), fut = i > t, dt = new Date(d.t + 'T12:00:00');
     g += '<rect x="' + (x + bw * .15).toFixed(1) + '" y="' + y(d.mm).toFixed(1) + '" width="' + (bw * .7).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" rx="4" fill="' + (d.mm < 0.2 ? 'var(--line)' : step4(d.mm)[1]) + '"' + (fut ? ' fill-opacity=".7"' : '') + (i === t ? ' stroke="var(--ink)" stroke-width="2"' : '') + '><title>' + d.t.split('-').reverse().join('/') + ': ' + fmt(d.mm) + ' mm' + (d.prob != null && fut ? ', ' + d.prob + '% de chance' : '') + '</title></rect>';
     if (d.mm >= 1 && !narrow) g += '<text x="' + (x + bw / 2) + '" y="' + (y(d.mm) - 6) + '" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">' + fmt(d.mm) + '</text>';
@@ -957,8 +962,37 @@ function drawChart() {
   });
   g += '<line x1="' + (L + (t + 1) * bw).toFixed(1) + '" x2="' + (L + (t + 1) * bw).toFixed(1) + '" y1="' + T + '" y2="' + y(0) + '" stroke="var(--soft)" stroke-dasharray="3 4"/>';
   g += '<text x="' + L + '" y="18" font-size="13" fill="var(--soft)">mm por dia</text><text x="' + (W - R) + '" y="18" text-anchor="end" font-size="13" fill="var(--soft)">' + (narrow ? 'previsão' : 'previsão, com a chance de chuva em %') + '</text>';
+  for (let i = 0; i < n; i++) g += '<rect class="hit" data-i="' + i + '" x="' + (L + i * bw).toFixed(1) + '" y="' + T + '" width="' + bw.toFixed(1) + '" height="' + (y(0) - T + 24).toFixed(1) + '"/>';
   chart.innerHTML = g;
+  chart._c = {vals, days, t, L, bw, y, W};
+  chartTip(null);
 }
+// Balão do gráfico: tocar (celular) ou passar o mouse (computador) numa barra mostra o dia e a chuva.
+const ctip = document.createElement('div'); ctip.id = 'ctip'; ctip.hidden = true; $('chart').appendChild(ctip);
+function chartTip(i) {
+  chart.querySelectorAll('.hit.on').forEach(r => r.classList.remove('on'));
+  const c = chart._c;
+  if (i == null || !c) { ctip.hidden = true; chartTip.i = null; return; }
+  chartTip.i = i;
+  const d = c.days[i], v = c.vals[i], dt = new Date(d.t + 'T12:00:00');
+  const wdl = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  const dia = (i === c.t ? 'Hoje' : wdl[dt.getDay()]) + ', ' + dt.getDate() + '/' + (dt.getMonth() + 1);
+  const mm = '<b>' + esc(fmt(v.mm)) + ' mm</b>';
+  const txt = i < c.t ? (v.med ? mm + '<small>medidos no pluviômetro que mais registrou</small>' : mm + '<small>estimados (sem pluviômetro com registro nesse dia)</small>')
+    : i === c.t ? mm + '<small>previstos daqui até a meia-noite</small>'
+    : mm + '<small>previstos' + (d.prob != null ? ', ' + d.prob + '% de chance de chuva' : '') + '</small>';
+  ctip.innerHTML = '<div>' + dia + '</div>' + txt;
+  ctip.hidden = false;
+  const r = chart.querySelector('.hit[data-i="' + i + '"]'); if (r) r.classList.add('on');
+  const cx = c.L + (i + .5) * c.bw, w = ctip.offsetWidth, h = ctip.offsetHeight;
+  ctip.style.left = Math.max(4, Math.min(c.W - w - 4, cx - w / 2)) + 'px';
+  ctip.style.top = Math.max(4, c.y(v.mm) - h - 10) + 'px';
+}
+chart.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = e.target.closest('.hit'); if (r && +r.dataset.i !== chartTip.i) chartTip(+r.dataset.i); });
+chart.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') chartTip(null); });
+chart.addEventListener('click', e => { const r = e.target.closest('.hit'); if (!r) return chartTip(null); const i = +r.dataset.i; chartTip(chartTip.i === i && e.pointerType !== 'mouse' ? null : i); });
+document.addEventListener('click', e => { if (!e.target.closest('#chart')) chartTip(null); });
+
 const chartRO = new ResizeObserver(drawChart); chartRO.observe(chart);
 const hoursEl = $('hours');
 function hnavUpd() {
