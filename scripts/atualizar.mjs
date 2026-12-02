@@ -99,6 +99,25 @@ async function cemaden() {
   return {at: Date.now(), fonte: 'Cemaden/MCTI', estacoes: acum};
 }
 
+// Plano B do Cemaden: quando a PED não responde, usa o arquivo público do Mapa Interativo do Cemaden
+// (chuva de 24 h por estação; o arquivo tem só a hora geral de atualização, não a de cada estação).
+async function cemadenMapa() {
+  const pega = async n => {
+    const r = await tmo('https://resources.cemaden.gov.br/dados/' + n + '.json?t=' + Date.now(), {}, 60000);
+    if (!r.ok) throw new Error(n + ' HTTP ' + r.status);
+    const t = await r.text(), j = JSON.parse(t.slice(t.indexOf('(') + 1, t.lastIndexOf(')')));
+    const o = Array.isArray(j) ? j[0] : j;
+    return {at: Date.parse(String(o.atualizado).replace(' UTC', 'Z').replace(' ', 'T')), est: (o.estacao || []).filter(x => x.uf === 'ES' && x.status === 0 && x.acumulado != null)};
+  };
+  const m24 = await pega('311_24');
+  if (!(Date.now() - m24.at < 2 * 36e5)) throw new Error('mapa desatualizado: ' + new Date(m24.at).toISOString());
+  const ultima = new Date(m24.at).toISOString().slice(0, 19).replace('T', ' ');
+  const estacoes = m24.est.map(x => ({cod: x.codestacao, ibge: String(x.codibge), nome: x.nomeestacao, cidade: x.cidade, lat: x.latitude, lon: x.longitude,
+    ultima, a1: null, a24: +x.acumulado, a72: null, a120: null, mapa: true}));
+  log('cemaden plano B (mapa interativo):', estacoes.length, 'estacoes, atualizado', ultima);
+  return {at: m24.at, fonte: 'Cemaden/MCTI', estacoes};
+}
+
 // Cadastro de todas as estações do ES (inclusive paradas), com coordenadas.
 // Muda pouco: reaproveita o publicado no site e só refaz uma vez por semana.
 async function cadastro(H, BASE, meta) {
@@ -437,6 +456,15 @@ if (prevD && prevD.om && prevD.omAt && Date.now() - prevD.omAt < 28 * 60e3) { om
 else { try { om = await openMeteo(); omAt = Date.now(); log('open-meteo ok', om.length); } catch (e) { log('open-meteo erro', e.message); if (prevD && prevD.om) { om = prevD.om; omAt = prevD.omAt || prevD.at; } } }
 try { ens = await conjunto(); } catch (e) { log('conjunto erro', e.message); }
 try { cm = await cemaden(); } catch (e) { log('cemaden erro', e.message); }
+if (!cm || !cm.estacoes.length) { try { cm = await cemadenMapa(); } catch (e) { log('cemaden plano B erro', e.message); } }
+else if (!fs.existsSync('historico/cemaden-mapa-teste.json')) {
+  // Teste único do plano B, com a PED funcionando: confirma que o robô consegue ler o mapa e compara os números.
+  try {
+    const t = await cemadenMapa(), ped = Object.fromEntries(cm.estacoes.map(s => [s.cod, s.a24]));
+    const cmp = t.estacoes.slice(0, 200).map(s => [s.cod, s.nome, s.a24, ped[s.cod] ?? null]);
+    fs.mkdirSync('historico', {recursive: true}); fs.writeFileSync('historico/cemaden-mapa-teste.json', JSON.stringify({ok: true, estacoes: t.estacoes.length, atualizado: t.at, comparacao: cmp}, null, 1));
+  } catch (e) { fs.mkdirSync('historico', {recursive: true}); fs.writeFileSync('historico/cemaden-mapa-teste.json', JSON.stringify({ok: false, erro: e.message})); log('cemaden plano B teste erro', e.message); }
+}
 if (cm) cm.estacoes.forEach(s => s.fonte = 'Cemaden');
 if (!cm || !cm.estacoes.length) {
   // Falha momentânea: mantém os últimos dados do Cemaden por até 2 horas, em vez de tirá-los do site.
