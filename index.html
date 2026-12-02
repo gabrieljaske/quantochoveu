@@ -21,12 +21,15 @@
    COR: céu de previsão do tempo. Faixa azul do céu (#0A4A99, #1A73D9, #5DB0F2) no cabeçalho, na abertura e no "agora"; fundo azul-claro #EAF3FC, cartões brancos, texto azul-noite #0F2A44 e amarelo-sol #FFC83D só para "Sua cidade". A escala de chuva é dado, não decoração.
    TIPO: Barlow (texto) e Barlow Semi Condensed (títulos e números), a mesma família em larguras diferentes, como a impressão de um instrumento. */
 :root{color-scheme:light dark;
---bg:light-dark(#EAF3FC,#081A2E);--card:light-dark(#FFFFFF,#0F2640);--ink:light-dark(#0F2A44,#E6F0FA);--soft:light-dark(#5A6F86,#9DB3CB);
---line:light-dark(#D3E2F1,#21405F);--faint:light-dark(#F0F6FD,#132E4C);--rain:light-dark(#1668D6,#6FB1FF);--hot:light-dark(#C62828,#FF8A80);
+--bg:#EAF3FC;--card:#FFFFFF;--ink:#0F2A44;--soft:#5A6F86;
+--line:#D3E2F1;--faint:#F0F6FD;--rain:#1668D6;--hot:#C62828;
 --s0:#0A4A99;--s1:#1261C2;--s2:#1A73D9;--s3:#5DB0F2;--sky-a:var(--s0);--sky-t:var(--s1);--sky-b:var(--s2);--sky-c:var(--s3);--sun:#FFC83D;
---sky:var(--faint);--rain2:light-dark(#9DB9E6,#2F5C9E);
+--sky:var(--faint);--rain2:#9DB9E6;
 --cond:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--body:"Barlow",system-ui,sans-serif;--h:var(--cond)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Tema escuro sem light-dark(), que só existe a partir do iOS 17.5 (iPhone 8 e X param no iOS 16) */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081A2E;--card:#0F2640;--ink:#E6F0FA;--soft:#9DB3CB;--line:#21405F;--faint:#132E4C;--rain:#6FB1FF;--hot:#FF8A80;--rain2:#2F5C9E}}
+:root[data-theme=dark]{--bg:#081A2E;--card:#0F2640;--ink:#E6F0FA;--soft:#9DB3CB;--line:#21405F;--faint:#132E4C;--rain:#6FB1FF;--hot:#FF8A80;--rain2:#2F5C9E}
 /* Céu: o cabeçalho, a abertura e o "agora" seguem o tempo da cidade da pessoa */
 @property --sky-a{syntax:"<color>";inherits:true;initial-value:#0A4A99}
 @property --sky-t{syntax:"<color>";inherits:true;initial-value:#1261C2}
