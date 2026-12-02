@@ -99,6 +99,8 @@ async function cemaden() {
   return {at: Date.now(), fonte: 'Cemaden/MCTI', estacoes: acum};
 }
 
+const tLeitura = s => Date.parse(String(s.ultima).replace(' ', 'T') + 'Z');
+
 // Plano B do Cemaden: quando a PED não responde, usa o arquivo público do Mapa Interativo do Cemaden
 // (chuva de 24 h por estação; o arquivo tem só a hora geral de atualização, não a de cada estação).
 async function cemadenMapa(ativos) {
@@ -460,7 +462,13 @@ try { ens = await conjunto(); } catch (e) { log('conjunto erro', e.message); }
 try { cm = await cemaden(); } catch (e) { log('cemaden erro', e.message); }
 if (!cm || !cm.estacoes.length) { try {
   const ativos = new Set(((prevD && prevD.cemaden && prevD.cemaden.estacoes) || []).filter(s => s.fonte === 'Cemaden' && Date.now() - Date.parse(String(s.ultima).replace(' ', 'T') + 'Z') < 864e5).map(s => s.cod));
-  cm = await cemadenMapa(ativos); } catch (e) { log('cemaden plano B erro', e.message); } }
+  cm = await cemadenMapa(ativos);
+  // O mapa não traz os acumulados de 3 e 5 dias: reaproveita os da última leitura da PED (até 6 horas atrás),
+  // para os "últimos 7 dias" continuarem medidos durante a falha. O total de 5 dias muda pouco em poucas horas.
+  const ant = new Map(((prevD && prevD.cemaden && prevD.cemaden.estacoes) || []).filter(s => s.a120 != null && s.a120At && Date.now() - s.a120At < 6 * 36e5).map(s => [s.cod, s]));
+  let reus = 0;
+  for (const s of cm.estacoes) { const p = ant.get(s.cod); if (p) { s.a72 = p.a72; s.a120 = p.a120; s.a120At = p.a120At; reus++; } }
+  log('cemaden plano B: acumulados de 5 dias reaproveitados em', reus, 'estacoes'); } catch (e) { log('cemaden plano B erro', e.message); } }
 else if (!fs.existsSync('historico/cemaden-mapa-teste.json')) {
   // Teste único do plano B, com a PED funcionando: confirma que o robô consegue ler o mapa e compara os números.
   try {
@@ -469,7 +477,7 @@ else if (!fs.existsSync('historico/cemaden-mapa-teste.json')) {
     fs.mkdirSync('historico', {recursive: true}); fs.writeFileSync('historico/cemaden-mapa-teste.json', JSON.stringify({ok: true, estacoes: t.estacoes.length, atualizado: t.at, comparacao: cmp}, null, 1));
   } catch (e) { fs.mkdirSync('historico', {recursive: true}); fs.writeFileSync('historico/cemaden-mapa-teste.json', JSON.stringify({ok: false, erro: e.message})); log('cemaden plano B teste erro', e.message); }
 }
-if (cm) cm.estacoes.forEach(s => s.fonte = 'Cemaden');
+if (cm) cm.estacoes.forEach(s => { s.fonte = 'Cemaden'; if (!s.mapa && s.a120 != null) s.a120At = tLeitura(s); });
 if (!cm || !cm.estacoes.length) {
   // Falha momentânea: mantém os últimos dados do Cemaden por até 2 horas, em vez de tirá-los do site.
   const pc = prevD && prevD.cemaden, velhos = ((pc && pc.estacoes) || []).filter(s => s.fonte === 'Cemaden');
