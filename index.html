@@ -410,6 +410,7 @@ footer .more p{margin-top:8px}
       d.textContent = (d.textContent ? d.textContent + ' | ' : 'Erro no site (mande um print): ') + msg + ' [' + navigator.userAgent.replace(/^.*?\(/, '(').slice(0, 90) + ']';
     } catch (e) {}
   };
+  window.__erroJS = mostrar;
   window.addEventListener('error', function (e) { mostrar((e.message || 'erro') + ' @' + (e.lineno || '?') + ':' + (e.colno || '?')); });
   window.addEventListener('unhandledrejection', function (e) { mostrar('promessa: ' + (e.reason && (e.reason.message || e.reason))); });
 })();
@@ -714,7 +715,7 @@ async function load(force) {
         data = build(d.om, d.ens); CEM = d.cemaden; MEDDIA = d.med || {}; ALERTS = ((d.alertas && d.alertas.avisos) || []).filter(a => !a.fim || !(Date.parse(a.fim + ':00-03:00') < Date.now())); applyCemaden(d.cemaden); done(d.at); return;
       }
     }
-  } catch (e) {}
+  } catch (e) { data = null; if (window.__erroJS) window.__erroJS('dados: ' + (e && e.message) + ' ' + String(e && e.stack || '').split('\n').slice(0, 3).join(' < ')); }
   if (stale && !force && Date.now() - stale.at < 30 * 60e3) { data = build(stale.json); done(stale.at); return; }
   if (stale && !data && Date.now() - stale.at < 24 * 3600e3) { try { data = build(stale.json); done(stale.at); } catch (e) {} }
   $('status').textContent = 'Buscando dados atualizados…';
