@@ -64,10 +64,12 @@ jobs:
         run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@v4
-      # O agendamento do GitHub (cron) atrasa ou falha em repositórios novos. Por isso cada rodada
-      # disparada manualmente ou por ela mesma agenda a próxima, para fechar um ciclo de uns 15 minutos.
+      # O agendamento do GitHub (cron) atrasa ou falha em repositórios novos. Por isso toda rodada (inclusive as
+      # disparadas por uma publicação no repositório) agenda a próxima, para fechar um ciclo de uns 15 minutos.
+      # Antes só as rodadas manuais agendavam: uma publicação cancelava a rodada da fila e o ciclo parava.
+      # Se dois ciclos se cruzarem, o grupo de concorrência mantém só uma rodada na fila e eles voltam a ser um.
       - name: Agendar a proxima atualizacao
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
