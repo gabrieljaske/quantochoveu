@@ -13034,6 +13034,436 @@
      }
     }
    }
+  },
+  "2026-12-06": {
+   "feito": "2026-12-07T03:15:08.872Z",
+   "obs": "acumulado de 24 horas lido logo após a meia-noite",
+   "cidades": {
+    "Afonso Cláudio": {
+     "mm": 0,
+     "estacao": "320010201A",
+     "todas": {
+      "320010201A": 0,
+      "ANA-56990950": 0
+     }
+    },
+    "Alegre": {
+     "mm": 0,
+     "estacao": "ANA-57440000",
+     "todas": {
+      "320020104A": 10.6,
+      "320020105A": 0,
+      "320020107A": 0,
+      "320020102H": 0,
+      "ANA-57440000": 0,
+      "ANA-57430000": 0,
+      "ANA-57410000": 0
+     }
+    },
+    "Alfredo Chaves": {
+     "mm": 1.6,
+     "estacao": "ANA-57256000",
+     "todas": {
+      "ANA-57254700": 3.2,
+      "ANA-57256000": 1.6
+     }
+    },
+    "Anchieta": {
+     "mm": 0.2,
+     "estacao": "320040903A",
+     "todas": {
+      "320040903A": 0.2
+     }
+    },
+    "Aracruz": {
+     "mm": 0.2,
+     "estacao": "ANA-56575055",
+     "todas": {
+      "320060705A": 0,
+      "ANA-56575055": 0.2
+     }
+    },
+    "Baixo Guandu": {
+     "mm": 0,
+     "estacao": "ANA-56992380",
+     "todas": {
+      "ANA-56992370": 0,
+      "ANA-56992380": 0
+     }
+    },
+    "Barra de São Francisco": {
+     "mm": 0,
+     "estacao": "ANA-55899000",
+     "todas": {
+      "ANA-56991300": 0,
+      "ANA-55899000": 0
+     }
+    },
+    "Boa Esperança": {
+     "mm": 0,
+     "estacao": "320100101A",
+     "todas": {
+      "320100101A": 0,
+      "ANA-55323000": 0
+     }
+    },
+    "Bom Jesus do Norte": {
+     "mm": 0,
+     "estacao": "ANA-57774000",
+     "todas": {
+      "ANA-57774000": 0
+     }
+    },
+    "Brejetuba": {
+     "mm": 0,
+     "estacao": "320115901A",
+     "todas": {
+      "320115901A": 0
+     }
+    },
+    "Cachoeiro de Itapemirim": {
+     "mm": 0,
+     "estacao": "320120907A",
+     "todas": {
+      "320120904A": 0.2,
+      "320120907A": 0,
+      "320120909A": 0,
+      "ANA-57555500": 0
+     }
+    },
+    "Cariacica": {
+     "mm": 0,
+     "estacao": "320130809A",
+     "todas": {
+      "320130806A": 1,
+      "320130809A": 0
+     }
+    },
+    "Castelo": {
+     "mm": 0,
+     "estacao": "320140704A",
+     "todas": {
+      "320140704A": 0,
+      "ANA-57480000": 0
+     }
+    },
+    "Colatina": {
+     "mm": 0,
+     "estacao": "320150601A",
+     "todas": {
+      "320150601A": 0,
+      "320150602A": 0,
+      "320150603A": 0,
+      "320150605A": 0.2,
+      "320150606A": 0,
+      "ANA-56992400": 0,
+      "ANA-56992480": 0,
+      "ANA-56995570": 0,
+      "ANA-56993400": 0,
+      "ANA-56994500": 0
+     }
+    },
+    "Conceição da Barra": {
+     "mm": 14.2,
+     "estacao": "ANA-55747970",
+     "todas": {
+      "ANA-55747970": 14.2
+     }
+    },
+    "Conceição do Castelo": {
+     "mm": 0,
+     "estacao": "ANA-57474000",
+     "todas": {
+      "ANA-57474000": 0
+     }
+    },
+    "Domingos Martins": {
+     "mm": 0,
+     "estacao": "ANA-57151000",
+     "todas": {
+      "ANA-57150500": 0,
+      "ANA-57145000": 0,
+      "ANA-57151000": 0,
+      "ANA-57155000": 0,
+      "ANA-57200000": 0
+     }
+    },
+    "Dores do Rio Preto": {
+     "mm": 0,
+     "estacao": "320200903A",
+     "todas": {
+      "320200901A": 0,
+      "320200903A": 0,
+      "320200902A": 0,
+      "ANA-57730000": 0
+     }
+    },
+    "Ecoporanga": {
+     "mm": 0,
+     "estacao": "320210802A",
+     "todas": {
+      "320210802A": 0
+     }
+    },
+    "Fundão": {
+     "mm": 0,
+     "estacao": "320220702A",
+     "todas": {
+      "320220702A": 0
+     }
+    },
+    "Guarapari": {
+     "mm": 0,
+     "estacao": "320240503A",
+     "todas": {
+      "320240503A": 0,
+      "320240504A": 0
+     }
+    },
+    "Guaçuí": {
+     "mm": 0,
+     "estacao": "320230603A",
+     "todas": {
+      "320230603A": 0,
+      "320230605A": 0
+     }
+    },
+    "Ibatiba": {
+     "mm": 0,
+     "estacao": "320245401A",
+     "todas": {
+      "320245401A": 0
+     }
+    },
+    "Ibitirama": {
+     "mm": 0.8,
+     "estacao": "ANA-57414500",
+     "todas": {
+      "ANA-57414500": 0.8
+     }
+    },
+    "Iconha": {
+     "mm": 0,
+     "estacao": "320260302A",
+     "todas": {
+      "320260302A": 0
+     }
+    },
+    "Itaguaçu": {
+     "mm": 0,
+     "estacao": "320270201A",
+     "todas": {
+      "320270201A": 0
+     }
+    },
+    "Itarana": {
+     "mm": 0,
+     "estacao": "320290001A",
+     "todas": {
+      "320290001A": 0
+     }
+    },
+    "Iúna": {
+     "mm": 0,
+     "estacao": "320300701A",
+     "todas": {
+      "320300701A": 0,
+      "ANA-57370005": 0
+     }
+    },
+    "Jaguaré": {
+     "mm": 0.2,
+     "estacao": "320305602A",
+     "todas": {
+      "320305602A": 0.2,
+      "320305603A": 0.8,
+      "320305601A": 0
+     }
+    },
+    "Jerônimo Monteiro": {
+     "mm": 19.5,
+     "estacao": "320310601A",
+     "todas": {
+      "320310601A": 19.5
+     }
+    },
+    "Laranja da Terra": {
+     "mm": 0,
+     "estacao": "ANA-56991380",
+     "todas": {
+      "ANA-56991380": 0
+     }
+    },
+    "Linhares": {
+     "mm": 0,
+     "estacao": "320320501A",
+     "todas": {
+      "320320501A": 0,
+      "ANA-56998200": 0,
+      "ANA-57100900": 0,
+      "ANA-56997690": 0
+     }
+    },
+    "Mantenópolis": {
+     "mm": 0,
+     "estacao": "320330401A",
+     "todas": {
+      "320330401A": 0
+     }
+    },
+    "Marataízes": {
+     "mm": 0,
+     "estacao": "320332001A",
+     "todas": {
+      "320332001A": 0,
+      "320332003A": 0,
+      "320332002A": 0
+     }
+    },
+    "Marechal Floriano": {
+     "mm": 0.8,
+     "estacao": "320334602A",
+     "todas": {
+      "320334602A": 0.8
+     }
+    },
+    "Mimoso do Sul": {
+     "mm": 0.4,
+     "estacao": "ANA-57836000",
+     "todas": {
+      "ANA-57836000": 0.4,
+      "ANA-57830000": 0.2
+     }
+    },
+    "Mucurici": {
+     "mm": 0,
+     "estacao": "320360101A",
+     "todas": {
+      "320360101A": 0
+     }
+    },
+    "Muniz Freire": {
+     "mm": 0,
+     "estacao": "320370001A",
+     "todas": {
+      "320370001A": 0,
+      "ANA-57349800": 0,
+      "ANA-57370010": 0,
+      "ANA-57370030": 0
+     }
+    },
+    "Nova Venécia": {
+     "mm": 0,
+     "estacao": "320390805A",
+     "todas": {
+      "320390805A": 0
+     }
+    },
+    "Pedro Canário": {
+     "mm": 0.2,
+     "estacao": "320405401A",
+     "todas": {
+      "320405401A": 0.2
+     }
+    },
+    "Rio Novo do Sul": {
+     "mm": 0.2,
+     "estacao": "ANA-57300450",
+     "todas": {
+      "ANA-57300450": 0.2
+     }
+    },
+    "Santa Leopoldina": {
+     "mm": 0.2,
+     "estacao": "ANA-57120080",
+     "todas": {
+      "ANA-57133800": 0.4,
+      "ANA-57120080": 0.2
+     }
+    },
+    "Santa Maria de Jetibá": {
+     "mm": 0,
+     "estacao": "ANA-57118080",
+     "todas": {
+      "ANA-57118080": 0,
+      "ANA-57119000": 0.4,
+      "ANA-57119500": 0.2,
+      "ANA-57090000": 0
+     }
+    },
+    "Sooretama": {
+     "mm": 0.2,
+     "estacao": "320501003A",
+     "todas": {
+      "320501001A": 0.2,
+      "320501002A": 0,
+      "320501003A": 0.2
+     }
+    },
+    "São Gabriel da Palha": {
+     "mm": 0,
+     "estacao": "320470803A",
+     "todas": {
+      "320470803A": 0,
+      "320470804A": 0,
+      "320470802A": 0
+     }
+    },
+    "São José do Calçado": {
+     "mm": 0,
+     "estacao": "ANA-57769000",
+     "todas": {
+      "ANA-57769000": 0,
+      "ANA-57769900": 0
+     }
+    },
+    "São Mateus": {
+     "mm": 2.8,
+     "estacao": "320490602A",
+     "todas": {
+      "320490602A": 2.8,
+      "ANA-55810000": 0
+     }
+    },
+    "Vila Valério": {
+     "mm": 0.4,
+     "estacao": "320517601A",
+     "todas": {
+      "320517601A": 0.4
+     }
+    },
+    "Vila Velha": {
+     "mm": 0,
+     "estacao": "320520009A",
+     "todas": {
+      "320520008A": 0.2,
+      "320520009A": 0
+     }
+    },
+    "Vitória": {
+     "mm": 0,
+     "estacao": "320530906A",
+     "todas": {
+      "320530906A": 0,
+      "320530908A": 0
+     }
+    },
+    "Água Doce do Norte": {
+     "mm": 0,
+     "estacao": "320016903A",
+     "todas": {
+      "320016903A": 0,
+      "320016904A": 0
+     }
+    },
+    "Águia Branca": {
+     "mm": 0,
+     "estacao": "ANA-56996850",
+     "todas": {
+      "ANA-56996850": 0
+     }
+    }
+   }
   }
  }
 }
