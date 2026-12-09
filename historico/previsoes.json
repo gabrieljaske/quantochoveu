@@ -9897,6 +9897,713 @@
      "best_match": 5.9
     }
    }
+  },
+  "2026-12-10": {
+   "feito": "2026-12-09T12:00:16.698Z",
+   "cidades": {
+    "Afonso Cláudio": {
+     "ecmwf_ifs025": 2.1,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.6,
+     "mediana": 0,
+     "best_match": 0.8
+    },
+    "Alegre": {
+     "ecmwf_ifs025": 2.4,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.3,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0,
+     "mediana": 0.1,
+     "best_match": 2.3
+    },
+    "Alfredo Chaves": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0.9,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.2,
+     "mediana": 0.2,
+     "best_match": 0.5
+    },
+    "Alto Rio Novo": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.2,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.2,
+     "best_match": 0.3
+    },
+    "Anchieta": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 8.3,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 0.5
+    },
+    "Apiacá": {
+     "ecmwf_ifs025": 3.9,
+     "gfs_seamless": 2.7,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 1.3
+    },
+    "Aracruz": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 0.4
+    },
+    "Atílio Vivácqua": {
+     "ecmwf_ifs025": 1.5,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 2.3
+    },
+    "Baixo Guandu": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 1
+    },
+    "Barra de São Francisco": {
+     "ecmwf_ifs025": 0.7,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.2
+    },
+    "Boa Esperança": {
+     "ecmwf_ifs025": 0,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.1
+    },
+    "Bom Jesus do Norte": {
+     "ecmwf_ifs025": 6,
+     "gfs_seamless": 3.4,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 2.1
+    },
+    "Brejetuba": {
+     "ecmwf_ifs025": 2.7,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0.2,
+     "jma_seamless": 1,
+     "mediana": 0.2,
+     "best_match": 5.3
+    },
+    "Cachoeiro de Itapemirim": {
+     "ecmwf_ifs025": 3.3,
+     "gfs_seamless": 0.4,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.4
+    },
+    "Cariacica": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 0.2
+    },
+    "Castelo": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0.2,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.2,
+     "mediana": 0.2,
+     "best_match": 1.8
+    },
+    "Colatina": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.9
+    },
+    "Conceição da Barra": {
+     "ecmwf_ifs025": 2.4,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 1,
+     "mediana": 0,
+     "best_match": 2
+    },
+    "Conceição do Castelo": {
+     "ecmwf_ifs025": 2.7,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.2,
+     "mediana": 0,
+     "best_match": 1
+    },
+    "Divino de São Lourenço": {
+     "ecmwf_ifs025": 7.8,
+     "gfs_seamless": 1.4,
+     "icon_seamless": 0.2,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 9.4
+    },
+    "Domingos Martins": {
+     "ecmwf_ifs025": 0,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.1
+    },
+    "Dores do Rio Preto": {
+     "ecmwf_ifs025": 7.8,
+     "gfs_seamless": 1.2,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 2.3
+    },
+    "Ecoporanga": {
+     "ecmwf_ifs025": 0,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.6
+    },
+    "Fundão": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.3
+    },
+    "Governador Lindenberg": {
+     "ecmwf_ifs025": 1.5,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 1.4
+    },
+    "Guarapari": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Guaçuí": {
+     "ecmwf_ifs025": 7.8,
+     "gfs_seamless": 0.3,
+     "icon_seamless": 0.3,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0,
+     "mediana": 0.3,
+     "best_match": 1.7
+    },
+    "Ibatiba": {
+     "ecmwf_ifs025": 2.1,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0.6,
+     "jma_seamless": 1,
+     "mediana": 0.6,
+     "best_match": 2.1
+    },
+    "Ibiraçu": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 0.4
+    },
+    "Ibitirama": {
+     "ecmwf_ifs025": 3,
+     "gfs_seamless": 3.1,
+     "icon_seamless": 0.2,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 1.1
+    },
+    "Iconha": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 2.6,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0.1,
+     "best_match": 1.5
+    },
+    "Irupi": {
+     "ecmwf_ifs025": 4.3,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0.3,
+     "gem_seamless": 0.8,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 1.6
+    },
+    "Itaguaçu": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0.5,
+     "jma_seamless": 0.6,
+     "mediana": 0.5,
+     "best_match": 1
+    },
+    "Itapemirim": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Itarana": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0.2,
+     "jma_seamless": 0.6,
+     "mediana": 0.2,
+     "best_match": 0.9
+    },
+    "Iúna": {
+     "ecmwf_ifs025": 2.1,
+     "gfs_seamless": 0.3,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0.3,
+     "jma_seamless": 0.4,
+     "mediana": 0.3,
+     "best_match": 1
+    },
+    "Jaguaré": {
+     "ecmwf_ifs025": 2.1,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.6,
+     "mediana": 0.1,
+     "best_match": 1.9
+    },
+    "Jerônimo Monteiro": {
+     "ecmwf_ifs025": 2.4,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.5,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 1.2
+    },
+    "João Neiva": {
+     "ecmwf_ifs025": 1.5,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 0.4
+    },
+    "Laranja da Terra": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.2,
+     "jma_seamless": 0.6,
+     "mediana": 0.2,
+     "best_match": 0.3
+    },
+    "Linhares": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 1,
+     "mediana": 0.1,
+     "best_match": 0.9
+    },
+    "Mantenópolis": {
+     "ecmwf_ifs025": 0.7,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.1
+    },
+    "Marataízes": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Marechal Floriano": {
+     "ecmwf_ifs025": 0,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.3,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Marilândia": {
+     "ecmwf_ifs025": 1.5,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.2,
+     "jma_seamless": 0.4,
+     "mediana": 0.2,
+     "best_match": 1.2
+    },
+    "Mimoso do Sul": {
+     "ecmwf_ifs025": 1.5,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 4.2
+    },
+    "Montanha": {
+     "ecmwf_ifs025": 0,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 1,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.4
+    },
+    "Mucurici": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.3,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.4
+    },
+    "Muniz Freire": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0.7,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 1
+    },
+    "Muqui": {
+     "ecmwf_ifs025": 1.5,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.1,
+     "gem_seamless": 8.9,
+     "jma_seamless": 0,
+     "mediana": 0.1,
+     "best_match": 3.2
+    },
+    "Nova Venécia": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.4
+    },
+    "Pancas": {
+     "ecmwf_ifs025": 1.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 1.7
+    },
+    "Pedro Canário": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.6,
+     "mediana": 0,
+     "best_match": 0.1
+    },
+    "Pinheiros": {
+     "ecmwf_ifs025": 0,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.6,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Piúma": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 2.6,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.4,
+     "best_match": 0.6
+    },
+    "Ponto Belo": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.3,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.1
+    },
+    "Presidente Kennedy": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 1.4
+    },
+    "Rio Bananal": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0.2,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.2,
+     "best_match": 2.1
+    },
+    "Rio Novo do Sul": {
+     "ecmwf_ifs025": 3.3,
+     "gfs_seamless": 0.2,
+     "icon_seamless": 0.3,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0.2,
+     "best_match": 2.9
+    },
+    "Santa Leopoldina": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.5
+    },
+    "Santa Maria de Jetibá": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 0.3
+    },
+    "Santa Teresa": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 1
+    },
+    "Serra": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.3
+    },
+    "Sooretama": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0.1,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.6,
+     "mediana": 0.1,
+     "best_match": 1.3
+    },
+    "São Domingos do Norte": {
+     "ecmwf_ifs025": 1.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.5
+    },
+    "São Gabriel da Palha": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.5
+    },
+    "São José do Calçado": {
+     "ecmwf_ifs025": 6,
+     "gfs_seamless": 1.4,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 7.2
+    },
+    "São Mateus": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.6,
+     "mediana": 0,
+     "best_match": 3.1
+    },
+    "São Roque do Canaã": {
+     "ecmwf_ifs025": 1.2,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.3,
+     "jma_seamless": 0.4,
+     "mediana": 0.3,
+     "best_match": 0.9
+    },
+    "Vargem Alta": {
+     "ecmwf_ifs025": 3.3,
+     "gfs_seamless": 1.5,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0,
+     "jma_seamless": 0.2,
+     "mediana": 0.2,
+     "best_match": 1.1
+    },
+    "Venda Nova do Imigrante": {
+     "ecmwf_ifs025": 2.7,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.2,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Viana": {
+     "ecmwf_ifs025": 0.6,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Vila Pavão": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Vila Valério": {
+     "ecmwf_ifs025": 0.9,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.2,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.3
+    },
+    "Vila Velha": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0.1
+    },
+    "Vitória": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0.1,
+     "jma_seamless": 0.4,
+     "mediana": 0.1,
+     "best_match": 0.2
+    },
+    "Água Doce do Norte": {
+     "ecmwf_ifs025": 0.3,
+     "gfs_seamless": 0,
+     "icon_seamless": 0,
+     "gem_seamless": 0,
+     "jma_seamless": 0.4,
+     "mediana": 0,
+     "best_match": 0
+    },
+    "Águia Branca": {
+     "ecmwf_ifs025": 0.7,
+     "gfs_seamless": 0,
+     "icon_seamless": 0.1,
+     "gem_seamless": 0,
+     "jma_seamless": 0,
+     "mediana": 0,
+     "best_match": 0.5
+    }
+   }
   }
  },
  "medido": {
