@@ -246,9 +246,12 @@ function historico(om, ens, cm) {
     });
     H.previsao[tomorrow] = {feito: new Date().toISOString(), cidades: rec}; changed = true; log('historico: previsao de', tomorrow);
   }
-  if (hr <= 2 && !H.medido[yesterday] && cm && cm.estacoes && cm.estacoes.length) {
-    const rec = {};
+  // Grava o dia anterior logo após a meia-noite. Nas rodadas seguintes da madrugada (até as 2h59),
+  // completa as cidades que ficaram de fora porque o pluviômetro estava sem leitura recente naquela hora.
+  if (hr <= 2 && cm && cm.estacoes && cm.estacoes.length) {
+    const ant = H.medido[yesterday], rec = ant ? ant.cidades : {}; let novas = 0;
     for (const c of CITIES) {
+      if (rec[c[0]]) continue;
       let best = null, bd = Infinity; const todas = {};
       for (const s of cm.estacoes) {
         if (norm(s.cidade) !== norm(c[0]) || s.a24 == null || s.a24 < 0 || s.a24 > 600) continue;
@@ -257,9 +260,10 @@ function historico(om, ens, cm) {
         const d = s.lat != null ? distKm(c[1], c[2], +s.lat, +s.lon) : 50;
         if (d < bd) { bd = d; best = s; }
       }
-      if (best) rec[c[0]] = {mm: r1(+best.a24), estacao: best.cod, todas};
+      if (best) { rec[c[0]] = {mm: r1(+best.a24), estacao: best.cod, todas}; novas++; if (ant) rec[c[0]].completado = new Date().toISOString(); }
     }
-    H.medido[yesterday] = {feito: new Date().toISOString(), obs: 'acumulado de 24 horas lido logo após a meia-noite', cidades: rec}; changed = true; log('historico: medido de', yesterday, Object.keys(rec).length, 'cidades');
+    if (!ant) { H.medido[yesterday] = {feito: new Date().toISOString(), obs: 'acumulado de 24 horas lido logo após a meia-noite', cidades: rec}; changed = true; log('historico: medido de', yesterday, novas, 'cidades'); }
+    else if (novas) { changed = true; log('historico: medido de', yesterday, 'completado com', novas, 'cidades'); }
   }
   if (changed) { fs.mkdirSync('historico', {recursive: true}); fs.writeFileSync(HIST, JSON.stringify(H, null, 1)); }
   return H;
