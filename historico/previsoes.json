@@ -16890,6 +16890,14 @@
      "todas": {
       "ANA-56996850": 5.6
      }
+    },
+    "Conceição do Castelo": {
+     "mm": 3,
+     "estacao": "ANA-57474000",
+     "todas": {
+      "ANA-57474000": 3
+     },
+     "completado": "2026-12-10T03:59:25.331Z"
     }
    }
   }
