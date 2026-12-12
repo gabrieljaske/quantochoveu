@@ -19159,6 +19159,62 @@
       "320016903A": 0,
       "320016904A": 0
      }
+    },
+    "Barra de São Francisco": {
+     "mm": 0,
+     "estacao": "ANA-56991300",
+     "todas": {
+      "ANA-56991300": 0
+     },
+     "completado": "2026-12-12T03:24:36.412Z"
+    },
+    "Bom Jesus do Norte": {
+     "mm": 3.6,
+     "estacao": "ANA-57774000",
+     "todas": {
+      "ANA-57774000": 3.6
+     },
+     "completado": "2026-12-12T03:24:36.412Z"
+    },
+    "Conceição do Castelo": {
+     "mm": 0,
+     "estacao": "ANA-57474000",
+     "todas": {
+      "ANA-57474000": 0
+     },
+     "completado": "2026-12-12T03:24:36.412Z"
+    },
+    "Ibitirama": {
+     "mm": 0,
+     "estacao": "ANA-57414500",
+     "todas": {
+      "ANA-57414500": 0
+     },
+     "completado": "2026-12-12T03:24:36.412Z"
+    },
+    "Laranja da Terra": {
+     "mm": 0,
+     "estacao": "ANA-56991380",
+     "todas": {
+      "ANA-56991380": 0
+     },
+     "completado": "2026-12-12T03:24:36.412Z"
+    },
+    "Rio Novo do Sul": {
+     "mm": 0,
+     "estacao": "ANA-57300450",
+     "todas": {
+      "ANA-57300450": 0
+     },
+     "completado": "2026-12-12T03:24:36.413Z"
+    },
+    "Águia Branca": {
+     "mm": 0,
+     "estacao": "ANA-56996850",
+     "todas": {
+      "ANA-56996850": 0
+     },
+     "completado": "2026-12-12T03:24:36.413Z"
     }
    }
   }
