@@ -633,7 +633,9 @@ function hojeResto(o) {
 
 // Chuva medida: para cada município, usa o pluviômetro confiável que mais registrou (REF = 'max') ou o mais perto da sede (REF = 'sede').
 // Conferência automática: compara cada pluviômetro com os vizinhos (até 15 km).
-// Quem destoa muito (zero enquanto os vizinhos medem chuva, ou muito acima de todos) fica "em verificação" e não é usado como número da cidade.
+// Quem destoa muito (zero enquanto os vizinhos medem chuva, ou chuva forte enquanto todos os vizinhos ficaram quase secos,
+// abaixo de 5 mm) fica "em verificação" e não é usado como número da cidade. Com chuva na região, um valor alto vale,
+// porque temporal localizado é comum.
 // Leitura ainda vale? Cemaden manda a cada 10 min (chuva) ou 1 h (seco), e algumas estações chegam sempre ~1 h atrasadas:
 // sem dado há mais de 2 horas, a estação está parada.
 // A ANA chega naturalmente com 1 a 2 horas de atraso, então para ela o prazo é de 3 horas.
@@ -647,7 +649,7 @@ function qcEstacoes(cm) {
     if (viz.length < 2) continue;
     const v = viz.slice().sort((a, b) => a - b), med = v[Math.floor(v.length / 2)], mx = v[v.length - 1];
     if (s.a24 < 0.5 && med >= 8 && v.filter(x => x >= 5).length >= 2) s.susp = 'Marcou ' + fmt(s.a24) + ' mm, mas os pluviômetros vizinhos marcaram em torno de ' + fmt(med) + ' mm.';
-    else if (s.a24 >= 25 && s.a24 > 3 * mx + 10) s.susp = 'Marcou ' + fmt(s.a24) + ' mm, muito acima dos vizinhos (no máximo ' + fmt(mx) + ' mm).';
+    else if (s.a24 >= 25 && mx < 5) s.susp = 'Marcou ' + fmt(s.a24) + ' mm, muito acima dos vizinhos (no máximo ' + fmt(mx) + ' mm).';
   }
 }
 function applyCemaden(cm) {
