@@ -2,7 +2,8 @@
 // e entrega um resumo para o robô do site.
 //
 // Rotas:
-//   POST /ecowitt   o gateway Ecowitt manda os dados aqui (form-urlencoded, valores em polegadas)
+//   POST /ecowitt/<SEGREDO>   o gateway Ecowitt manda os dados aqui (form-urlencoded, valores em polegadas).
+//                             SEGREDO é uma variável secreta da Cloudflare; quem não sabe o caminho não consegue enviar.
 //   GET  /dados     resumo por estação: última leitura, chuva de 1 h, 24 h, 72 h e do dia
 //
 // Cada aparelho se identifica pelo PASSKEY que ele mesmo envia. O robô do site só usa os PASSKEYs que
@@ -16,7 +17,9 @@ export default {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '');
     try {
-      if (p === '/ecowitt') return await receber(req, env);
+      // Envio do aparelho: com a variável SEGREDO configurada na Cloudflare, só aceita o caminho /ecowitt/<SEGREDO>.
+      // Sem ela (transição), aceita o /ecowitt antigo.
+      if (env.SEGREDO ? p === '/ecowitt/' + env.SEGREDO : p === '/ecowitt') return await receber(req, env);
       if (p === '/dados') return await dados(env);
       if (p === '' || p === '/') return txt('Receptor do Quanto Choveu. Ok.');
       return txt('Não encontrado', 404);
