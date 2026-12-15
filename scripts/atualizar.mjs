@@ -403,6 +403,28 @@ async function ana(prev, pular) {
   return {at: Date.now(), est: out};
 }
 
+// Pluviômetros próprios (Ecowitt WH40H + GW1200), recebidos pelo receptor na Cloudflare.
+// Cada aparelho é reconhecido pelo PASSKEY que ele envia. Só entram no site os que estiverem com ativo: true.
+const PROPRIOS = [
+  {passkey: '38871076B5663C5EC64776BF1ECC7D8E', cod: 'QC-ITA-1', nome: 'Centro (pluviômetro próprio)', cidade: 'ITARANA',
+    lat: -19.8701668, lon: -40.8735545, ativo: false}, // ligar depois de instalado no lugar definitivo e com os totais zerados
+];
+async function proprios() {
+  const ativos = PROPRIOS.filter(p => p.ativo);
+  if (!ativos.length) return [];
+  const d = await getJSON('https://receptor.quantochoveu.workers.dev/dados');
+  if (!d || !Array.isArray(d.estacoes)) { log('proprios: receptor sem resposta'); return []; }
+  const out = [];
+  for (const p of ativos) {
+    const e = d.estacoes.find(x => String(x.estacao).toUpperCase() === p.passkey.toUpperCase());
+    if (!e || e.a24 == null) { log('proprios: sem leitura de', p.cod); continue; }
+    out.push({cod: p.cod, fonte: 'Quanto Choveu', nome: p.nome, cidade: p.cidade, lat: p.lat, lon: p.lon,
+      ultima: e.ultima, a1: e.a1, a24: e.a24, a72: e.a72, bateria: e.bateria});
+  }
+  log('proprios:', out.length, 'de', ativos.length);
+  return out;
+}
+
 // Atrasos das estações: quanto cada leitura chega atrasada, por dia (para conferir a regra de 2 horas do site).
 // Acumula em atrasos.json (publicado junto com o site) e guarda uma cópia por dia em historico/atrasos.json.
 const OUT_ATR = OUT.replace(/dados\.json$/, 'atrasos.json');
@@ -493,6 +515,7 @@ const cemAt = cm && cm.estacoes.length ? cm.at : null;
   const extra = [];
   let sat = []; try { sat = await satdes(); } catch (e) { log('satdes erro', e.message); sat = ((prevD && prevD.cemaden && prevD.cemaden.estacoes) || []).filter(s => String(s.cod).startsWith('SAT-')); }
   extra.push(...sat);
+  try { extra.push(...await proprios()); } catch (e) { log('proprios erro', e.message); }
   let anaAt = null;
   try { const a = await ana(prevD && prevD.cemaden, new Set()); extra.push(...a.est); anaAt = a.at; } catch (e) { log('ana erro', e.message); }
   if (!cm) cm = {at: Date.now(), fonte: 'Cemaden/MCTI', estacoes: []};
