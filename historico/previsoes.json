@@ -29699,6 +29699,22 @@
      "todas": {
       "ANA-56996850": 0
      }
+    },
+    "Ibitirama": {
+     "mm": 5.2,
+     "estacao": "ANA-57414500",
+     "todas": {
+      "ANA-57414500": 5.2
+     },
+     "completado": "2026-12-21T03:38:11.687Z"
+    },
+    "Laranja da Terra": {
+     "mm": 0,
+     "estacao": "ANA-56991380",
+     "todas": {
+      "ANA-56991380": 0
+     },
+     "completado": "2026-12-21T03:38:11.688Z"
     }
    }
   }
