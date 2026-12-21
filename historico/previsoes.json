@@ -29715,6 +29715,22 @@
       "ANA-56991380": 0
      },
      "completado": "2026-12-21T03:38:11.688Z"
+    },
+    "Conceição do Castelo": {
+     "mm": 0,
+     "estacao": "ANA-57474000",
+     "todas": {
+      "ANA-57474000": 0
+     },
+     "completado": "2026-12-21T04:51:14.115Z"
+    },
+    "Santa Leopoldina": {
+     "mm": 0,
+     "estacao": "ANA-57133800",
+     "todas": {
+      "ANA-57133800": 0
+     },
+     "completado": "2026-12-21T04:51:14.117Z"
     }
    }
   }
