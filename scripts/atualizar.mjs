@@ -430,7 +430,12 @@ async function proprios() {
 const OUT_ATR = OUT.replace(/dados\.json$/, 'atrasos.json');
 async function atrasos(cm) {
   const prev = await getJSON('https://quantochoveu.com.br/atrasos.json');
+  const F = 'historico/atrasos.json';
+  let old = null; try { old = JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) {}
   const A = prev && prev.dias ? prev : {dias: {}};
+  if (!prev || !prev.dias) log('atrasos: nao consegui ler o arquivo do site, usando a copia do historico');
+  // Recupera da cópia do repositório os dias que faltarem (download falhou ou o arquivo foi zerado).
+  if (old && old.dias) for (const [d, v] of Object.entries(old.dias)) if (!A.dias[d]) A.dias[d] = v;
   const now = Date.now(), dia = new Date(now - 3 * 3600e3).toISOString().slice(0, 10);
   const D = A.dias[dia] = A.dias[dia] || {};
   for (const s of (cm && cm.estacoes) || []) {
@@ -444,8 +449,6 @@ async function atrasos(cm) {
   for (const k of Object.keys(A.dias).sort().slice(0, -35)) delete A.dias[k];
   A.at = now;
   fs.writeFileSync(OUT_ATR, JSON.stringify(A));
-  const F = 'historico/atrasos.json';
-  let old = null; try { old = JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) {}
   if (!old || !old.dias || !old.dias[dia]) { fs.mkdirSync('historico', {recursive: true}); fs.writeFileSync(F, JSON.stringify(A)); log('historico: atrasos do dia', dia); }
   log('atrasos: estacoes', Object.keys(D).length);
 }
