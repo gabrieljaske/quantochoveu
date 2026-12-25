@@ -34320,6 +34320,14 @@
      "todas": {
       "ANA-56996850": 0
      }
+    },
+    "Laranja da Terra": {
+     "mm": 0,
+     "estacao": "ANA-56991380",
+     "todas": {
+      "ANA-56991380": 0
+     },
+     "completado": "2026-12-25T03:54:18.051Z"
     }
    }
   }
