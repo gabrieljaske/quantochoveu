@@ -36618,6 +36618,30 @@
      "todas": {
       "320016903A": 0
      }
+    },
+    "Baixo Guandu": {
+     "mm": 0,
+     "estacao": "ANA-56992380",
+     "todas": {
+      "ANA-56992380": 0
+     },
+     "completado": "2026-12-27T03:53:25.236Z"
+    },
+    "Laranja da Terra": {
+     "mm": 0,
+     "estacao": "ANA-56991380",
+     "todas": {
+      "ANA-56991380": 0
+     },
+     "completado": "2026-12-27T03:53:25.236Z"
+    },
+    "Águia Branca": {
+     "mm": 0,
+     "estacao": "ANA-56996850",
+     "todas": {
+      "ANA-56996850": 0
+     },
+     "completado": "2026-12-27T03:53:25.238Z"
     }
    }
   }
