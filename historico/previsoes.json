@@ -37793,6 +37793,14 @@
      "todas": {
       "ANA-56996850": 0
      }
+    },
+    "Bom Jesus do Norte": {
+     "mm": 0,
+     "estacao": "ANA-57774000",
+     "todas": {
+      "ANA-57774000": 0
+     },
+     "completado": "2026-12-28T03:17:33.961Z"
     }
    }
   }
