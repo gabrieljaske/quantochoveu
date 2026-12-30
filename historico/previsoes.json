@@ -40082,6 +40082,30 @@
      "todas": {
       "320016903A": 0
      }
+    },
+    "Afonso Cláudio": {
+     "mm": 0,
+     "estacao": "ANA-56990950",
+     "todas": {
+      "ANA-56990950": 0
+     },
+     "completado": "2026-12-30T03:17:57.206Z"
+    },
+    "Conceição do Castelo": {
+     "mm": 0.2,
+     "estacao": "ANA-57474000",
+     "todas": {
+      "ANA-57474000": 0.2
+     },
+     "completado": "2026-12-30T03:17:57.206Z"
+    },
+    "Itaguaçu": {
+     "mm": 0,
+     "estacao": "320270201A",
+     "todas": {
+      "320270201A": 0
+     },
+     "completado": "2026-12-30T03:17:57.207Z"
     }
    }
   }
