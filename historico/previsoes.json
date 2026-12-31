@@ -41264,6 +41264,14 @@
      "todas": {
       "ANA-56996850": 0
      }
+    },
+    "Barra de São Francisco": {
+     "mm": 0,
+     "estacao": "ANA-55899000",
+     "todas": {
+      "ANA-55899000": 0
+     },
+     "completado": "2026-12-31T03:17:42.058Z"
     }
    }
   }
